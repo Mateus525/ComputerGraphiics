@@ -1,0 +1,17 @@
+{
+  "version": 6,
+  "configurePresets": [
+    { "name": "xcode",  "generator": "Xcode",
+      "binaryDir": "${sourceDir}/build-xcode" },
+    { "name": "vs2026", "generator": "Visual Studio 18 2026", "architecture": "x64",
+      "binaryDir": "${sourceDir}/build-vs" },
+    { "name": "ninja",  "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } }
+  ],
+  "buildPresets": [
+    { "name": "xcode",  "configurePreset": "xcode",  "configuration": "Debug" },
+    { "name": "vs2026", "configurePreset": "vs2026", "configuration": "Debug" },
+    { "name": "ninja",  "configurePreset": "ninja" }
+  ]
+}
