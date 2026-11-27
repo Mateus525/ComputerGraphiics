@@ -61,7 +61,7 @@ int main()
 
     // ---- Background ----
     Background background;
-    if (!background.Init("src/background.jpg"))
+    if (!background.Init("assets/background.jpg"))
     {
         Shutdown(context, window);
         return -3;
@@ -83,11 +83,11 @@ int main()
     SpriteSheet shipSheet, explosionSheet, creatureSheet, orbsSheet, enemySheet;
 
     bool loaded =
-        shipSheet.Load("src/ship.bmp", 7, 1) &&
-        explosionSheet.Load("src/explosion.bmp", 5, 2) &&
-        creatureSheet.Load("src/creature.bmp", 4, 4) &&
-        orbsSheet.Load("src/orbs.bmp", 8, 1) &&
-        enemySheet.Load("src/enemy.bmp", 4, 6);
+        shipSheet.Load("assets/ship.bmp", 7, 1) &&
+        explosionSheet.Load("assets/explosion.bmp", 5, 2) &&
+        creatureSheet.Load("assets/creature.bmp", 4, 4) &&
+        orbsSheet.Load("assets/orbs.bmp", 8, 1) &&
+        enemySheet.Load("assets/enemy.bmp", 4, 6);
 
     if (!loaded)
     {

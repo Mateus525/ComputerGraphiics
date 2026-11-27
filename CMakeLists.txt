@@ -46,6 +46,18 @@ else()
     target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra)
 endif()
 
+# --- Assets ---------------------------------------------------------------
+# Copy the assets next to the executable after every build.
+# (If you create the graphics folder later, run "cmake --preset default" again.)
+if (EXISTS ${CMAKE_SOURCE_DIR}/assets)
+  add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets
+	    $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets)
+endif()
+
+# --- IDE settings ---------------------------------------------------------
+# Run from the executable's folder inside the IDEs, so "graphics/..." is found
 set_target_properties(${PROJECT_NAME} PROPERTIES
     VS_DEBUGGER_WORKING_DIRECTORY  "${CMAKE_SOURCE_DIR}"
     XCODE_SCHEME_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
@@ -54,3 +66,4 @@ set_target_properties(glad PROPERTIES FOLDER "external")
 if(TARGET SDL3-static)
     set_target_properties(SDL3-static PROPERTIES FOLDER "external")
 endif()
+
