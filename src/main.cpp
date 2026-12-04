@@ -103,12 +103,22 @@ int main()
     }
 
     // ---- Animations ----
-    Animation shipAnim;      shipAnim.frameCount = shipSheet.FrameCount();            shipAnim.fps = 10.0f;
-    Animation explosionAnim; explosionAnim.frameCount = explosionSheet.FrameCount();  explosionAnim.fps = 15.0f;
+    Animation shipAnim;
+    shipAnim.frameCount = shipSheet.FrameCount();
+    shipAnim.fps = 10.0f;
+    Animation explosionAnim;
+    explosionAnim.frameCount = explosionSheet.FrameCount();
+    explosionAnim.fps = 15.0f;
     explosionAnim.loop = false;
-    Animation creatureAnim;  creatureAnim.frameCount = creatureSheet.FrameCount();    creatureAnim.fps = 12.0f;
-    Animation orbsAnim;      orbsAnim.frameCount = orbsSheet.FrameCount();            orbsAnim.fps = 12.0f;
-    Animation enemyAnim;     enemyAnim.frameCount = enemySheet.FrameCount();          enemyAnim.fps = 12.0f;
+    Animation creatureAnim;
+    creatureAnim.frameCount = creatureSheet.FrameCount();
+    creatureAnim.fps = 12.0f;
+    Animation orbsAnim;
+    orbsAnim.frameCount = orbsSheet.FrameCount();
+    orbsAnim.fps = 12.0f;
+    Animation enemyAnim;
+    enemyAnim.frameCount = enemySheet.FrameCount();
+    enemyAnim.fps = 12.0f;
 
     // ---- Transforms: one per sprite (position = CENTER, in pixels) ----
     Transform ship;

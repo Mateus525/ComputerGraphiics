@@ -33,7 +33,7 @@ SpriteTexture LoadSpriteTexture(const char* filePath,
         unsigned char* p = data + i * 4;
 
         bool isKey = std::abs(p[0] - keyR) <= tolerance &&
-                     std::abs(p[1] - keyG) <= tolerance &&
+                     std::abs(p[1] - keyG) <= tolerance && 
                      std::abs(p[2] - keyB) <= tolerance;
 
         if (isKey)
